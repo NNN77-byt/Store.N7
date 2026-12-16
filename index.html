@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم الذواقة الشامل — اطلب أونلاين</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <span class="logo">🍽️ الذواقة الشامل</span>
+      <a href="#cart-section" class="cart-link">
+        السلة (<span id="cart-count">0</span>)
+      </a>
+    </nav>
+    <div class="hero-content">
+      <h1>تشكيلة واسعة من الأطباق الساخنة</h1>
+      <p>ابحث عن وجبتك المفضلة، صفّ حسب القسم، أضف ملاحظاتك، واطلب بسهولة.</p>
+      <a href="#menu" class="btn-primary">استعرض القائمة الكاملة</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="menu">
+      <h2>قائمة الطعام المتنوعة</h2>
+
+      <div class="controls-bar">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="ابحث عن أكلة مثلاً: برغر، بيتزا، كسكسي، كيك..."
+        />
+        <div class="filters" id="category-filters">
+          <button type="button" class="filter-btn active" data-category="all">الكل</button>
+          <button type="button" class="filter-btn" data-category="main">أطباق رئيسية</button>
+          <button type="button" class="filter-btn" data-category="sandwich">ساندويتشات</button>
+          <button type="button" class="filter-btn" data-category="dessert-drinks">حلويات ومشروبات</button>
+        </div>
+      </div>
+
+      <div id="menu-grid" class="menu-grid"></div>
+    </section>
+
+    <section id="cart-section" class="cart-box">
+      <h2>سلة الطلبات والفاتورة</h2>
+      <div id="cart-items" class="cart-items">
+        <p class="empty-msg">السلة فارغة حالياً. أضف أطباقاً من القائمة.</p>
+      </div>
+
+      <div class="summary-lines">
+        <div class="summary-row">
+          <span>سعر الوجبات:</span>
+          <span id="subtotal-price">0 د.ج</span>
+        </div>
+        <div class="summary-row">
+          <span>رسوم التوصيل (مجاني فوق 2500 د.ج):</span>
+          <span id="delivery-price">0 د.ج</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>المجموع النهائي:</span>
+          <strong id="cart-total">0 د.ج</strong>
+        </div>
+      </div>
+
+      <form id="order-form" class="order-form">
+        <input type="text" id="customer-name" placeholder="الاسم الكامل" required />
+        <input type="tel" id="customer-phone" placeholder="رقم الهاتف" required />
+        <input type="text" id="customer-address" placeholder="الحي والشارع / عنوان التوصيل" required />
+        <textarea
+          id="order-notes"
+          rows="2"
+          placeholder="ملاحظات إضافية (مثلاً: بدون حار، زيادة صلصة، وقت محدد...)"
+        ></textarea>
+        <div class="order-actions">
+          <button type="submit" class="btn-order">تأكيد الطلب في الموقع</button>
+          <button type="button" id="whatsapp-btn" class="btn-whatsapp">إرسال الطلب عبر واتساب</button>
+        </div>
+      </form>
+      <p id="order-confirmation" class="order-confirmation"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>خدمة توصيل سريعة من 10:30 صباحاً حتى منتصف الليل — © 2026 مطعم الذواقة الشامل</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
